@@ -76,6 +76,7 @@ export type SiteContent = {
       time: string;
     }[];
     hoursNote: string;
+    directionsLabel: string;
   };
   footer: {
     tagline: string;
@@ -187,6 +188,7 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         { label: "Sunday & Public Holidays", time: "9:30 AM - 4:00 PM" },
       ],
       hoursNote: "* Holiday hours may vary. Please call to confirm.",
+      directionsLabel: "How to Find Us",
     },
     footer: {
       tagline: "Dry wash, washing, alterations, custom-made clothes",
@@ -294,6 +296,7 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         { label: "周日及公共假期", time: "9:30 AM - 4:00 PM" },
       ],
       hoursNote: "* 节假日营业时间可能有调整，请来电确认。",
+      directionsLabel: "如何找到我们",
     },
     footer: {
       tagline: "干洗、洗衣、改衣、订制",
@@ -403,6 +406,7 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         { label: "Ahad & Cuti Umum", time: "9:30 AM - 4:00 PM" },
       ],
       hoursNote: "* Waktu cuti umum mungkin berbeza. Sila hubungi untuk pengesahan.",
+      directionsLabel: "Cara Mencari Kami",
     },
     footer: {
       tagline: "Cucian kering, basuhan, ubah suai, pakaian tempahan",

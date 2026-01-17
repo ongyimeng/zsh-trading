@@ -1,6 +1,7 @@
 "use client";
 
-import { MapPin, Phone, Clock } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { MapPin, Phone, Clock, Navigation } from "lucide-react";
 
 type ContactInfoProps = {
   title: string;
@@ -27,6 +28,7 @@ type ContactInfoProps = {
     time: string;
   }[];
   hoursNote: string;
+  directionsLabel: string;
 };
 
 export default function ContactInfo({
@@ -47,7 +49,16 @@ export default function ContactInfo({
   hoursTitle,
   hours,
   hoursNote,
+  directionsLabel,
 }: ContactInfoProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 2;
+    }
+  }, []);
+
   return (
     <section id="contact" className="py-20 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,6 +133,27 @@ export default function ContactInfo({
              <div className="mt-8 text-slate-400 text-sm">
                {hoursNote}
              </div>
+          </div>
+        </div>
+
+        {/* Directions Video */}
+        <div className="mt-12">
+          <div className="flex items-center gap-3 mb-6">
+            <Navigation className="text-teal-600" size={24} />
+            <h3 className="text-2xl font-bold text-slate-900">{directionsLabel}</h3>
+          </div>
+          <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-100">
+            <video
+              ref={videoRef}
+              muted
+              autoPlay
+              loop
+              playsInline
+              controls
+              className="w-full h-auto"
+            >
+              <source src="/videos/directions.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
