@@ -83,7 +83,7 @@ export default function RootLayout({
       streetAddress: contact.addressLines.join(", "),
       addressLocality: "Jurong East",
       addressRegion: "Singapore",
-      postalCode: "600245",
+      postalCode: "600253",
       addressCountry: "SG",
     },
     areaServed: "Jurong East, Singapore",
