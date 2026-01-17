@@ -16,6 +16,9 @@ type ContactInfoProps = {
     number: string;
     tel: string;
   }[];
+  whatsappLabel: string;
+  whatsappNumber: string;
+  whatsappUrl: string;
   primaryPhoneTel: string;
   ctaLabel: string;
   hoursTitle: string;
@@ -36,6 +39,9 @@ export default function ContactInfo({
   ownerName,
   phoneLabel,
   phoneNumbers,
+  whatsappLabel,
+  whatsappNumber,
+  whatsappUrl,
   primaryPhoneTel,
   ctaLabel,
   hoursTitle,
@@ -57,7 +63,7 @@ export default function ContactInfo({
             
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <MapPin className="text-blue-600 mt-1" size={24} />
+                <MapPin className="text-teal-600 mt-1" size={24} />
                 <div>
                   <h4 className="font-semibold text-slate-900">{locationLabel}</h4>
                   {addressLines.map((line) => (
@@ -70,7 +76,7 @@ export default function ContactInfo({
               </div>
 
               <div className="flex items-start gap-4">
-                <Phone className="text-blue-600 mt-1" size={24} />
+                <Phone className="text-teal-600 mt-1" size={24} />
                 <div>
                   <h4 className="font-semibold text-slate-900">{phoneLabel}</h4>
                   {phoneNumbers.map((phone) => (
@@ -78,6 +84,9 @@ export default function ContactInfo({
                       {phone.label}: <a className="underline" href={`tel:${phone.tel}`}>{phone.number}</a>
                     </p>
                   ))}
+                  <p className="text-slate-600">
+                    {whatsappLabel}: <a className="underline" href={whatsappUrl}>{whatsappNumber}</a>
+                  </p>
                 </div>
               </div>
             </div>
@@ -85,7 +94,7 @@ export default function ContactInfo({
             <div className="mt-10">
               <a 
                 href={`tel:${primaryPhoneTel}`} 
-                className="block w-full text-center bg-blue-600 text-white font-semibold py-4 rounded-xl hover:bg-blue-700 transition-colors shadow-sm"
+                className="block w-full text-center bg-teal-600 text-white font-semibold py-4 rounded-xl hover:bg-teal-700 transition-colors shadow-sm"
               >
                 {ctaLabel}
               </a>
@@ -94,10 +103,10 @@ export default function ContactInfo({
 
           {/* Opening Hours */}
           <div className="bg-slate-900 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+             <div className="absolute top-0 right-0 w-64 h-64 bg-teal-500 rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
              
              <div className="flex items-center gap-3 mb-8">
-               <Clock className="text-blue-400" size={28} />
+               <Clock className="text-amber-400" size={28} />
                <h3 className="text-2xl font-bold">{hoursTitle}</h3>
              </div>
 

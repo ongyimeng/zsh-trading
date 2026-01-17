@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Shirt } from "lucide-react";
+import { MdDryCleaning } from "react-icons/md";
 import { languageOptions, type Language } from "@/components/siteContent";
 
 type NavbarProps = {
@@ -24,8 +24,8 @@ export default function Navbar({ brandName, nav, language, onLanguageChange }: N
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center">
             <Link href="/" className="flex items-center gap-2">
-              <div className="bg-blue-600 p-2 rounded-lg">
-                <Shirt className="h-6 w-6 text-white" />
+              <div className="bg-teal-600 p-2 rounded-lg">
+                <MdDryCleaning className="h-6 w-6 text-white" />
               </div>
               <span className="font-bold text-xl text-slate-800 tracking-tight">
                 {brandName}
@@ -37,25 +37,25 @@ export default function Navbar({ brandName, nav, language, onLanguageChange }: N
             <div className="hidden md:flex items-center space-x-8">
               <Link
                 href="#services"
-                className="text-slate-600 hover:text-blue-600 font-medium transition-colors"
+                className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
               >
                 {nav.services}
               </Link>
               <Link
                 href="#why-us"
-                className="text-slate-600 hover:text-blue-600 font-medium transition-colors"
+                className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
               >
                 {nav.whyUs}
               </Link>
               <Link
                 href="#contact"
-                className="text-slate-600 hover:text-blue-600 font-medium transition-colors"
+                className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
               >
                 {nav.contact}
               </Link>
               <Link
                 href="#contact"
-                className="bg-blue-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-blue-700 transition-colors shadow-sm"
+                className="bg-teal-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-teal-700 transition-colors shadow-sm"
               >
                 {nav.cta}
               </Link>
@@ -72,7 +72,7 @@ export default function Navbar({ brandName, nav, language, onLanguageChange }: N
                 id="language-select"
                 value={language}
                 onChange={(event) => onLanguageChange(event.target.value as Language)}
-                className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-200"
                 aria-label={nav.languageLabel}
               >
                 {languageOptions.map((option) => (

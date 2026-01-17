@@ -48,7 +48,7 @@ export default function WhyChooseUs({
                 return (
                   <div key={item.key} className="flex gap-4">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                      <div className="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center text-teal-600">
                         <Icon size={24} />
                       </div>
                     </div>
@@ -74,7 +74,7 @@ export default function WhyChooseUs({
                </div>
             </div>
             {/* Decorative element */}
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-blue-600 rounded-2xl -z-10"></div>
+            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-amber-400 rounded-2xl -z-10"></div>
           </div>
         </div>
       </div>

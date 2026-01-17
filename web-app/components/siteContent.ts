@@ -65,6 +65,9 @@ export type SiteContent = {
       number: string;
       tel: string;
     }[];
+    whatsappLabel: string;
+    whatsappNumber: string;
+    whatsappUrl: string;
     primaryPhoneTel: string;
     ctaLabel: string;
     hoursTitle: string;
@@ -172,6 +175,9 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         { label: "Tel", number: "6560 3221", tel: "+6565603221" },
         { label: "H/P", number: "9660 0065", tel: "+6596600065" },
       ],
+      whatsappLabel: "WhatsApp",
+      whatsappNumber: "9660 0065",
+      whatsappUrl: "https://wa.me/6596600065",
       primaryPhoneTel: "+6565603221",
       ctaLabel: "Call Tel 6560 3221",
       hoursTitle: "Opening Hours",
@@ -276,6 +282,9 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         { label: "电话", number: "6560 3221", tel: "+6565603221" },
         { label: "手机", number: "9660 0065", tel: "+6596600065" },
       ],
+      whatsappLabel: "WhatsApp",
+      whatsappNumber: "9660 0065",
+      whatsappUrl: "https://wa.me/6596600065",
       primaryPhoneTel: "+6565603221",
       ctaLabel: "致电 6560 3221",
       hoursTitle: "营业时间",
@@ -382,6 +391,9 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         { label: "Tel", number: "6560 3221", tel: "+6565603221" },
         { label: "H/P", number: "9660 0065", tel: "+6596600065" },
       ],
+      whatsappLabel: "WhatsApp",
+      whatsappNumber: "9660 0065",
+      whatsappUrl: "https://wa.me/6596600065",
       primaryPhoneTel: "+6565603221",
       ctaLabel: "Hubungi 6560 3221",
       hoursTitle: "Waktu Operasi",

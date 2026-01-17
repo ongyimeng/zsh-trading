@@ -4,8 +4,8 @@ import {
   Shirt,
   Scissors,
   Droplets,
-  Ruler,
-  VenetianMask,
+  PencilRuler,
+  Blinds,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -26,10 +26,10 @@ type ServicesProps = {
 const serviceIcons: Record<ServiceKey, LucideIcon> = {
   dryWash: Shirt,
   washing: Droplets,
-  curtains: VenetianMask,
+  curtains: Blinds,
   negativeIon: Sparkles,
   amending: Scissors,
-  customMade: Ruler,
+  customMade: PencilRuler,
 };
 
 export default function Services({ title, subtitle, items }: ServicesProps) {
@@ -49,9 +49,9 @@ export default function Services({ title, subtitle, items }: ServicesProps) {
             return (
             <div 
               key={service.key} 
-              className="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-100 hover:shadow-lg transition-all group"
+              className="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-200 hover:shadow-lg transition-all group"
             >
-              <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm text-blue-600 group-hover:text-blue-700 group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm text-teal-600 group-hover:text-teal-700 group-hover:scale-110 transition-transform">
                 <Icon size={28} />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
