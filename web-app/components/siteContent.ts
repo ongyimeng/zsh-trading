@@ -81,6 +81,10 @@ export type SiteContent = {
   footer: {
     tagline: string;
     copyright: string;
+    builtBy?: {
+      label: string;
+      url: string;
+    };
   };
 };
 
@@ -124,7 +128,7 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         },
         {
           key: "negativeIon",
-          title: "Negative Ion Fibre Clothing (Retail)",
+          title: "Negative Ion Fibre Clothing",
           description: "Available for purchase with tailoring options.",
         },
         {
@@ -193,6 +197,10 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
     footer: {
       tagline: "Dry wash, washing, alterations, custom-made clothes",
       copyright: "All rights reserved.",
+      builtBy: {
+        label: "Built by Ong Yi Meng",
+        url: "https://www.linkedin.com/in/ongyimeng/",
+      },
     },
   },
   zh: {
@@ -233,7 +241,7 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         },
         {
           key: "negativeIon",
-          title: "负离子纤维服装（零售）",
+          title: "负离子纤维服装",
           description: "可购买，并提供改衣服务。",
         },
         {
@@ -301,6 +309,10 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
     footer: {
       tagline: "干洗、洗衣、改衣、订制",
       copyright: "版权所有。",
+      builtBy: {
+        label: "制作：Ong Yi Meng",
+        url: "https://www.linkedin.com/in/ongyimeng/",
+      },
     },
   },
   ms: {
@@ -342,7 +354,7 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
         },
         {
           key: "negativeIon",
-          title: "Pakaian Gentian Ion Negatif (Jualan)",
+          title: "Pakaian Gentian Ion Negatif",
           description: "Tersedia untuk dibeli dengan pilihan ubah suai.",
         },
         {
@@ -411,6 +423,10 @@ export const siteContentByLanguage: Record<Language, SiteContent> = {
     footer: {
       tagline: "Cucian kering, basuhan, ubah suai, pakaian tempahan",
       copyright: "Hak cipta terpelihara.",
+      builtBy: {
+        label: "Dibina oleh Ong Yi Meng",
+        url: "https://www.linkedin.com/in/ongyimeng/",
+      },
     },
   },
 };
