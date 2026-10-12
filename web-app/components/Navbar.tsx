@@ -1,90 +1,78 @@
-"use client";
-
 import Link from "next/link";
 import { MdDryCleaning } from "react-icons/md";
-import { languageOptions, type Language } from "@/components/siteContent";
+import {
+  getLanguageConfig,
+  languages,
+  type Language,
+  type SiteContent,
+} from "@/components/siteContent";
 
 type NavbarProps = {
   brandName: string;
-  nav: {
-    services: string;
-    whyUs: string;
-    contact: string;
-    cta: string;
-    languageLabel: string;
-  };
+  nav: SiteContent["nav"];
   language: Language;
-  onLanguageChange: (language: Language) => void;
 };
 
-export default function Navbar({ brandName, nav, language, onLanguageChange }: NavbarProps) {
+const sectionLinkClass =
+  "text-lg font-medium text-slate-800 hover:text-teal-800 underline-offset-4 hover:underline";
+
+export default function Navbar({ brandName, nav, language }: NavbarProps) {
+  const homePath = getLanguageConfig(language).path;
+
   return (
-    <nav className="bg-white border-b border-slate-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="bg-teal-600 p-2 rounded-lg">
-                <MdDryCleaning className="h-6 w-6 text-white" />
-              </div>
-              <span className="font-bold text-xl text-slate-800 tracking-tight">
-                {brandName}
-              </span>
-            </Link>
-          </div>
+    <header className="bg-white border-b border-slate-200 md:sticky md:top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 sm:gap-4 min-h-20">
+        <Link href={homePath} className="flex min-w-0 items-center gap-2 min-h-11">
+          <span className="hidden sm:block bg-teal-700 p-2 rounded-lg shrink-0">
+            <MdDryCleaning className="h-6 w-6 text-white" aria-hidden="true" />
+          </span>
+          <span className="font-bold text-base sm:text-xl text-slate-900 tracking-tight">
+            {brandName}
+          </span>
+        </Link>
 
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center space-x-8">
-              <Link
-                href="#services"
-                className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
-              >
-                {nav.services}
-              </Link>
-              <Link
-                href="#why-us"
-                className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
-              >
-                {nav.whyUs}
-              </Link>
-              <Link
-                href="#contact"
-                className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
-              >
-                {nav.contact}
-              </Link>
-              <Link
-                href="#contact"
-                className="bg-teal-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-teal-700 transition-colors shadow-sm"
-              >
-                {nav.cta}
-              </Link>
-            </div>
+        <div className="flex shrink-0 items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-6">
+            <a href="#services" className={sectionLinkClass}>
+              {nav.services}
+            </a>
+            <a href="#contact" className={sectionLinkClass}>
+              {nav.contact}
+            </a>
+            <a
+              href="#contact"
+              className="hidden 2xl:inline-flex min-h-11 items-center rounded-full bg-teal-700 px-5 text-lg font-semibold text-white hover:bg-teal-800"
+            >
+              {nav.cta}
+            </a>
+          </nav>
 
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="language-select"
-                className="text-sm text-slate-500 hidden sm:block"
-              >
-                {nav.languageLabel}
-              </label>
-              <select
-                id="language-select"
-                value={language}
-                onChange={(event) => onLanguageChange(event.target.value as Language)}
-                className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-200"
-                aria-label={nav.languageLabel}
-              >
-                {languageOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          <nav aria-label={nav.languageLabel}>
+            <ul className="grid grid-cols-3 gap-1 rounded-xl border border-slate-300 bg-slate-100 p-1">
+              {languages.map((item) => {
+                const isActive = item.code === language;
+                return (
+                  <li key={item.code}>
+                    <Link
+                      href={item.path}
+                      hrefLang={item.htmlLang}
+                      lang={item.htmlLang}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 sm:px-3 text-base font-semibold whitespace-nowrap ${
+                        isActive
+                          ? "bg-teal-700 text-white"
+                          : "text-slate-900 hover:bg-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }

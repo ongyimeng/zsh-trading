@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zhen Soon Heng Trading website
 
-## Getting Started
+Single-page website for Zhen Soon Heng Trading, a dry cleaning, laundry, and alterations shop at Blk 253 Jurong East Street 24, Singapore.
 
-First, run the development server:
+Live site: https://zsh-trading.vercel.app
+
+Built with Next.js (App Router), React, and Tailwind CSS.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # production build
+npm start       # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text for every language (services, opening hours, phone numbers, page titles) lives in `components/siteContent.ts`. Shared values such as the Google Maps link, WhatsApp link, and address are constants at the top of that file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Images and video are in `public/`.
 
-## Learn More
+## Languages
 
-To learn more about Next.js, take a look at the following resources:
+Each language has its own URL so search engines can index it:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Language | URL    |
+| -------- | ------ |
+| English  | `/`    |
+| Chinese  | `/zh`  |
+| Malay    | `/ms`  |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The pages are generated from `app/[lang]/`. `next.config.ts` rewrites `/` to the English page and redirects `/en` back to `/`. Visitors are never redirected automatically based on browser language; they choose with the language links in the header.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site is deployed on Vercel from this GitHub repository (project root: `web-app`). With Vercel's Git integration, pushes to `main` deploy to production and other branches get preview deployments.

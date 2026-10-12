@@ -1,159 +1,147 @@
-"use client";
+import { MapPin, Phone, Clock, Navigation, User } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import DirectionsVideo from "@/components/DirectionsVideo";
+import {
+  addressLines,
+  mapsUrl,
+  getWhatsappUrl,
+  whatsappNumber,
+  type SiteContent,
+} from "@/components/siteContent";
 
-import { useEffect, useRef } from "react";
-import { MapPin, Phone, Clock, Navigation } from "lucide-react";
+type ContactInfoProps = SiteContent["contact"] & { whatsappMessage: string };
 
-type ContactInfoProps = {
-  title: string;
-  subtitle: string;
-  infoTitle: string;
-  locationLabel: string;
-  addressLines: string[];
-  ownerLabel: string;
-  ownerName: string;
-  phoneLabel: string;
-  phoneNumbers: {
-    label: string;
-    number: string;
-    tel: string;
-  }[];
-  whatsappLabel: string;
-  whatsappNumber: string;
-  whatsappUrl: string;
-  primaryPhoneTel: string;
-  ctaLabel: string;
-  hoursTitle: string;
-  hours: {
-    label: string;
-    time: string;
-  }[];
-  hoursNote: string;
-  directionsLabel: string;
-};
+const tappableRowClass =
+  "flex min-h-14 flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-slate-300 bg-white px-4 py-2 hover:border-teal-700";
 
 export default function ContactInfo({
   title,
-  subtitle,
-  infoTitle,
   locationLabel,
-  addressLines,
+  addressNote,
+  mapsButton,
   ownerLabel,
   ownerName,
   phoneLabel,
   phoneNumbers,
   whatsappLabel,
-  whatsappNumber,
-  whatsappUrl,
-  primaryPhoneTel,
-  ctaLabel,
+  whatsappMessage,
   hoursTitle,
   hours,
   hoursNote,
   directionsLabel,
+  playVideo,
+  stepsTitle,
+  directionsSteps,
 }: ContactInfoProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 2;
-    }
-  }, []);
-
   return (
-    <section id="contact" className="py-20 bg-white border-t border-slate-100">
+    <section id="contact" className="py-16 md:py-20 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{title}</h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">{subtitle}</p>
+        <div className="text-center mb-10 md:mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900">{title}</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {/* Contact Details */}
-          <div className="bg-slate-50 rounded-2xl p-8 border border-slate-100">
-            <h3 className="text-2xl font-bold text-slate-900 mb-8">{infoTitle}</h3>
-            
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <MapPin className="text-teal-600 mt-1" size={24} />
-                <div>
-                  <h4 className="font-semibold text-slate-900">{locationLabel}</h4>
-                  {addressLines.map((line) => (
-                    <p key={line} className="text-slate-600">
-                      {line}
-                    </p>
-                  ))}
-                  <p className="text-slate-600">{ownerLabel} {ownerName}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Phone className="text-teal-600 mt-1" size={24} />
-                <div>
-                  <h4 className="font-semibold text-slate-900">{phoneLabel}</h4>
-                  {phoneNumbers.map((phone) => (
-                    <p key={phone.label} className="text-slate-600">
-                      {phone.label}: <a className="underline" href={`tel:${phone.tel}`}>{phone.number}</a>
-                    </p>
-                  ))}
-                  <p className="text-slate-600">
-                    {whatsappLabel}: <a className="underline" href={whatsappUrl}>{whatsappNumber}</a>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <a 
-                href={`tel:${primaryPhoneTel}`} 
-                className="block w-full text-center bg-teal-600 text-white font-semibold py-4 rounded-xl hover:bg-teal-700 transition-colors shadow-sm"
+        <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[auto_auto_1fr] gap-6 lg:gap-10">
+          <div className="md:col-start-1 md:row-start-1 bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-300 space-y-8 self-start">
+            <div>
+              <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 mb-3">
+                <MapPin className="text-teal-700 shrink-0" size={26} aria-hidden="true" />
+                {locationLabel}
+              </h3>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-xl text-slate-900 underline underline-offset-4 decoration-teal-700 hover:text-teal-800"
               >
-                {ctaLabel}
+                {addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </a>
+              <p className="mt-2 text-xl font-semibold text-slate-900">{addressNote}</p>
+              <a
+                id="contact-map-actions"
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex min-h-14 items-center justify-center gap-3 rounded-xl bg-teal-700 px-5 py-3 text-xl font-semibold text-white hover:bg-teal-800"
+              >
+                <Navigation className="h-6 w-6 shrink-0" aria-hidden="true" />
+                {mapsButton}
               </a>
             </div>
+
+            <p className="flex items-center gap-3 text-xl text-slate-900">
+              <User className="text-teal-700 shrink-0" size={26} aria-hidden="true" />
+              <span>
+                <span className="font-semibold">{ownerLabel}</span> {ownerName}
+              </span>
+            </p>
           </div>
 
-          {/* Opening Hours */}
-          <div className="bg-slate-900 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-teal-500 rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-             
-             <div className="flex items-center gap-3 mb-8">
-               <Clock className="text-amber-400" size={28} />
-               <h3 className="text-2xl font-bold">{hoursTitle}</h3>
-             </div>
-
-             <div className="space-y-4 relative z-10">
-               {hours.map((item) => (
-                 <div key={item.label} className="flex justify-between items-center py-3 border-b border-slate-800">
-                   <span className="text-slate-300">{item.label}</span>
-                   <span className="font-semibold">{item.time}</span>
-                 </div>
-               ))}
-             </div>
-             
-             <div className="mt-8 text-slate-400 text-sm">
-               {hoursNote}
-             </div>
+          <div id="directions" className="md:col-start-2 md:row-start-1 md:row-span-3 scroll-mt-24">
+            <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 mb-5">
+              <Navigation className="text-teal-700 shrink-0" size={26} aria-hidden="true" />
+              {directionsLabel}
+            </h3>
+            <DirectionsVideo playLabel={playVideo} />
+            <h4 className="mt-6 mb-3 text-xl font-bold text-slate-900">{stepsTitle}</h4>
+            <ol id="directions-steps" className="list-decimal pl-7 space-y-3 text-lg text-slate-800 leading-relaxed marker:font-bold marker:text-teal-800">
+              {directionsSteps.map((step) => (
+                <li key={step} className="pl-1">{step}</li>
+              ))}
+            </ol>
           </div>
-        </div>
 
-        {/* Directions Video */}
-        <div className="mt-12">
-          <div className="flex items-center gap-3 mb-6">
-            <Navigation className="text-teal-600" size={24} />
-            <h3 className="text-2xl font-bold text-slate-900">{directionsLabel}</h3>
+          <div className="md:col-start-1 md:row-start-2 bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-300 self-start">
+            <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 mb-3">
+              <Phone className="text-teal-700 shrink-0" size={26} aria-hidden="true" />
+              {phoneLabel}
+            </h3>
+            <ul id="contact-actions" className="space-y-3">
+              {phoneNumbers.map((phone) => (
+                <li key={phone.tel}>
+                  <a href={`tel:${phone.tel}`} className={tappableRowClass}>
+                    <span className="text-lg text-slate-800">{phone.label}</span>
+                    <span className="text-2xl font-bold text-teal-800">{phone.number}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={getWhatsappUrl(whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={tappableRowClass}
+                >
+                  <span className="flex items-center gap-2 text-lg text-slate-800">
+                    <FaWhatsapp className="h-6 w-6 text-green-700" aria-hidden="true" />
+                    {whatsappLabel}
+                  </span>
+                  <span className="text-2xl font-bold text-green-800">{whatsappNumber}</span>
+                </a>
+              </li>
+            </ul>
           </div>
-          <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-100">
-            <video
-              ref={videoRef}
-              muted
-              autoPlay
-              loop
-              playsInline
-              controls
-              className="w-full h-auto"
-            >
-              <source src="/videos/directions.mp4" type="video/mp4" />
-            </video>
+
+          <div className="md:col-start-1 md:row-start-3 bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-300 self-start">
+            <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 mb-3">
+              <Clock className="text-teal-700 shrink-0" size={26} aria-hidden="true" />
+              {hoursTitle}
+            </h3>
+            <dl className="divide-y divide-slate-300">
+              {hours.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4 text-lg"
+                >
+                  <dt className="text-slate-800">{item.label}</dt>
+                  <dd className="font-bold text-slate-900">{item.time}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-base text-slate-800">{hoursNote}</p>
           </div>
         </div>
       </div>
